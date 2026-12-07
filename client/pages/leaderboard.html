@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kudos Leaderboard</title>
+    <link rel="stylesheet" href="../css/leaderboard.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">Kudos Wall</h2>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="give-kudos.html">Give Kudos</a>
+                <a href="wall.html">Wall</a>
+                <a href="leaderboard.html" class="active">Leaderboard</a>
+                <a href="profile.html">Profile</a>
+                <a href="notification.html">Notifications</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>🏆 Leaderboard</h1>
+                    <p>Celebrate learners who are spreading positivity.</p>
+                </div>
+
+                <div class="week-label">
+                    Weekly Rankings
+                </div>
+            </header>
+
+            <!-- Filters -->
+            <section class="filters">
+
+                <select>
+                    <option value="">All Campuses</option>
+                    <option value="delhi">Delhi</option>
+                    <option value="bangalore">Bangalore</option>
+                </select>
+
+                <select>
+                    <option value="">This Week</option>
+                    <option value="last-week">Last Week</option>
+                    <option value="all-time">All Time</option>
+                </select>
+
+            </section>
+
+            <!-- Top Three Members -->
+            <section class="top-three">
+
+                <div class="rank-card second">
+                    <div class="rank-number">🥈</div>
+                    <div class="member-avatar">R</div>
+                    <h3>Rahul</h3>
+                    <p>Delhi Campus</p>
+                    <h2>18 Points</h2>
+                    <span>2nd Place</span>
+                </div>
+
+                <div class="rank-card first">
+                    <div class="rank-number">🥇</div>
+                    <div class="member-avatar">P</div>
+                    <h3>Priya</h3>
+                    <p>Bangalore Campus</p>
+                    <h2>25 Points</h2>
+                    <span>1st Place</span>
+                </div>
+
+                <div class="rank-card third">
+                    <div class="rank-number">🥉</div>
+                    <div class="member-avatar">A</div>
+                    <h3>Anjali</h3>
+                    <p>Delhi Campus</p>
+                    <h2>15 Points</h2>
+                    <span>3rd Place</span>
+                </div>
+
+            </section>
+
+            <!-- Full Leaderboard -->
+            <section class="leaderboard-section">
+
+                <h2>All Rankings</h2>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Member</th>
+                                <th>Campus</th>
+                                <th>Kudos Received</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>#1</td>
+                                <td>
+                                    <div class="member-info">
+                                        <div class="small-avatar">P</div>
+                                        Priya
+                                    </div>
+                                </td>
+                                <td>Bangalore</td>
+                                <td>20</td>
+                                <td class="points">25</td>
+                            </tr>
+
+                            <tr>
+                                <td>#2</td>
+                                <td>
+                                    <div class="member-info">
+                                        <div class="small-avatar">R</div>
+                                        Rahul
+                                    </div>
+                                </td>
+                                <td>Delhi</td>
+                                <td>16</td>
+                                <td class="points">18</td>
+                            </tr>
+
+                            <tr>
+                                <td>#3</td>
+                                <td>
+                                    <div class="member-info">
+                                        <div class="small-avatar">A</div>
+                                        Anjali
+                                    </div>
+                                </td>
+                                <td>Delhi</td>
+                                <td>14</td>
+                                <td class="points">15</td>
+                            </tr>
+
+                            <tr>
+                                <td>#4</td>
+                                <td>
+                                    <div class="member-info">
+                                        <div class="small-avatar">K</div>
+                                        Kumkum
+                                    </div>
+                                </td>
+                                <td>Bangalore</td>
+                                <td>10</td>
+                                <td class="points">12</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
