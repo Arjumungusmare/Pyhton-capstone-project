@@ -22,14 +22,14 @@ CREATE TABLE users (
             )
         ),
 
-    campus_id INTEGER
+    campus_id INTEGER NOT NULL
         REFERENCES campuses(id),
 
     discord_id VARCHAR(100) UNIQUE,
 
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
 
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 
@@ -41,6 +41,7 @@ CREATE TABLE tags (
     is_active BOOLEAN NOT NULL DEFAULT TRUE
 );
 
+
 CREATE TABLE kudos (
     id SERIAL PRIMARY KEY,
 
@@ -50,7 +51,7 @@ CREATE TABLE kudos (
     receiver_id INTEGER NOT NULL
         REFERENCES users(id),
 
-    message VARCHAR(280) NOT NULL,
+    message TEXT NOT NULL,
 
     week_key VARCHAR(10) NOT NULL,
 
@@ -65,10 +66,20 @@ CREATE TABLE kudos (
 
     hidden_reason TEXT,
 
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
-    CHECK (giver_id <> receiver_id)
+    CHECK (giver_id <> receiver_id),
+
+    CHECK (
+        char_length(message) >= 10
+        AND char_length(message) <= 280
+    )
 );
+
+
+CREATE INDEX idx_kudos_giver_week
+ON kudos(giver_id, week_key);
+
 
 CREATE TABLE kudos_tags (
     kudos_id INTEGER NOT NULL
@@ -82,14 +93,14 @@ CREATE TABLE kudos_tags (
 );
 
 
-
 CREATE TABLE reactions (
     kudos_id INTEGER NOT NULL
         REFERENCES kudos(id)
         ON DELETE CASCADE,
 
     user_id INTEGER NOT NULL
-        REFERENCES users(id),
+        REFERENCES users(id)
+        ON DELETE CASCADE,
 
     kind VARCHAR(20) NOT NULL
         CHECK (
@@ -101,7 +112,7 @@ CREATE TABLE reactions (
             )
         ),
 
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
     PRIMARY KEY (kudos_id, user_id)
 );
@@ -111,16 +122,21 @@ CREATE TABLE reports (
     id SERIAL PRIMARY KEY,
 
     kudos_id INTEGER NOT NULL
-        REFERENCES kudos(id),
+        REFERENCES kudos(id)
+        ON DELETE CASCADE,
 
     reporter_id INTEGER NOT NULL
-        REFERENCES users(id),
+        REFERENCES users(id)
+        ON DELETE CASCADE,
 
     reason TEXT NOT NULL,
 
     status VARCHAR(20) NOT NULL DEFAULT 'open'
         CHECK (
-            status IN ('open', 'resolved')
+            status IN (
+                'open',
+                'resolved'
+            )
         ),
 
     resolution VARCHAR(20),
@@ -128,29 +144,29 @@ CREATE TABLE reports (
     resolved_by INTEGER
         REFERENCES users(id),
 
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
-    UNIQUE (kudos_id, reporter_id)
+    UNIQUE(kudos_id, reporter_id)
 );
-
 
 
 CREATE TABLE notifications (
     id SERIAL PRIMARY KEY,
 
     user_id INTEGER NOT NULL
-        REFERENCES users(id),
+        REFERENCES users(id)
+        ON DELETE CASCADE,
 
     kudos_id INTEGER NOT NULL
-        REFERENCES kudos(id),
+        REFERENCES kudos(id)
+        ON DELETE CASCADE,
 
     kind VARCHAR(50) NOT NULL,
 
     is_read BOOLEAN NOT NULL DEFAULT FALSE,
 
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-
 
 
 CREATE TABLE digests (
@@ -163,5 +179,7 @@ CREATE TABLE digests (
 
     payload JSONB NOT NULL,
 
-    generated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    generated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    UNIQUE(week_key, campus_id)
 );

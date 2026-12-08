@@ -9,7 +9,11 @@ from sqlalchemy import (
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 
+<<<<<<< HEAD
 from server.app.database import Base
+=======
+from app.database import Base
+>>>>>>> origin/kumkum
 
 
 class Kudos(Base):
