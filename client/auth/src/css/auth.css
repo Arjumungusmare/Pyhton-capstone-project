@@ -83,3 +83,29 @@
 .auth-card a:hover {
     text-decoration: underline;
 }
+
+.input-error {
+    border: 1px solid red !important;
+}
+
+.error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+
+.input-error {
+    border: 1px solid red !important;
+}
+
+.error-message {
+    color: red;
+    font-size: 14px;
+}
+
+.success-message {
+    color: green;
+    font-size: 15px;
+    font-weight: 500;
+}

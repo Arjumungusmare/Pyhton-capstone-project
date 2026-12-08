@@ -3,7 +3,7 @@ import psycopg2
 
 DATABASE_CONFIG = {
     "host": "127.0.0.1",
-    "port": 5433,
+    "port": 5432,
     "database": "kudos_wall",
     "user": "postgres",
     "password": "postgres"

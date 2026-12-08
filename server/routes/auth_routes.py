@@ -1,7 +1,13 @@
 
 from fastapi import APIRouter, HTTPException, Depends
+
+from app.database import get_db_connection
 from schemas.auth_schema import SignupSchema, LoginSchema
-from utils.security import hash_password, verify_password, create_access_token
+from utils.security import (
+    hash_password,
+    verify_password,
+    create_access_token
+)
 from app.dependencies import get_current_user
 
 router = APIRouter()
@@ -37,19 +43,40 @@ def signup(user: SignupSchema):
 
         cursor.execute(
             """
-            INSERT INTO users (name, email, password)
-            VALUES (%s, %s, %s)
+            INSERT INTO users
+            (name, email, password_hash, role)
+            VALUES (%s, %s, %s, %s)
+            RETURNING id
             """,
-            (user.name, user.email, hashed_password)
+            (
+                user.name,
+                user.email,
+                hashed_password,
+                "member"
+            )
         )
 
+        new_user = cursor.fetchone()
         conn.commit()
 
         return {
-            "message": "Signup successful",
+            "message": "Signup successful!",
+            "user_id": new_user[0],
             "name": user.name,
             "email": user.email
         }
+
+    except HTTPException:
+        conn.rollback()
+        raise
+
+    except Exception as error:
+        conn.rollback()
+        print("Signup error:", error)
+        raise HTTPException(
+            status_code=500,
+            detail="Signup failed"
+        )
 
     finally:
         cursor.close()
@@ -64,7 +91,11 @@ def login(user: LoginSchema):
 
     try:
         cursor.execute(
-            "SELECT id, name, email, password FROM users WHERE email = %s",
+            """
+            SELECT id, name, email, password_hash
+            FROM users
+            WHERE email = %s
+            """,
             (user.email,)
         )
 
@@ -80,18 +111,22 @@ def login(user: LoginSchema):
             detail="User not found"
         )
 
-    if not verify_password(user.password, existing_user[3]):
+    if not verify_password(
+        user.password,
+        existing_user[3]
+    ):
         raise HTTPException(
             status_code=401,
             detail="Incorrect password"
         )
 
-    access_token = create_access_token({
-        "sub": str(existing_user[0])
-    })
+    access_token = create_access_token(
+        {"sub": str(existing_user[0])}
+    )
 
     return {
         "message": "Login successful",
+        "user_id": existing_user[0],
         "name": existing_user[1],
         "email": existing_user[2],
         "access_token": access_token,
@@ -100,7 +135,9 @@ def login(user: LoginSchema):
 
 
 @router.get("/profile")
-def profile(current_user: str = Depends(get_current_user)):
+def profile(
+    current_user: str = Depends(get_current_user)
+):
 
     return {
         "message": "You are authenticated",
