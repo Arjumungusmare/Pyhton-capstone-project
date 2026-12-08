@@ -1,11 +1,13 @@
 
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
-from sqlalchemy import text
+from sqlalchemy import text, bindparam
 
-from app.utils.week_helpers import get_current_week, get_next_reset
+from utils.week_helpers import get_current_week, get_next_reset
 
 TOTAL_BUDGET = 5
+
+
 def get_kudos_budget(db: Session, current_user):
 
     week_key = get_current_week()
@@ -24,7 +26,7 @@ def get_kudos_budget(db: Session, current_user):
         }
     )
 
-    used = result.scalar()
+    used = result.scalar() or 0
 
     remaining = TOTAL_BUDGET - used
 
@@ -106,13 +108,17 @@ def create_kudos(
                 detail="Duplicate tags are not allowed"
             )
 
+        tag_query = text("""
+            SELECT id
+            FROM tags
+            WHERE id IN :tag_ids
+            AND is_active = TRUE
+        """).bindparams(
+            bindparam("tag_ids", expanding=True)
+        )
+
         active_tags = db.execute(
-            text("""
-                SELECT id
-                FROM tags
-                WHERE id = ANY(:tag_ids)
-                AND is_active = TRUE
-            """),
+            tag_query,
             {"tag_ids": tag_ids}
         ).fetchall()
 
@@ -146,7 +152,7 @@ def create_kudos(
                 "receiver_id": kudos_data.receiver_id,
                 "week_key": week_key
             }
-        ).scalar()
+        ).scalar() or 0
 
         if pair_count >= 2:
             raise HTTPException(
