@@ -1,12 +1,16 @@
 from pydantic import BaseModel
+from typing import Literal
+
 
 class LeaderboardResponse(BaseModel):
-    user_id: int 
+    user_id: int
     name: str
     campus: str
-    total_points: int
-    rank : int
-    total_givers:int
+    total_points: float
+    rank: int
+    total_givers: int
+
 
 class LeaderboardListResponse(BaseModel):
-    leaderboard:list[LeaderboardResponse]
+    type: Literal["received", "given"]
+    leaderboard: list[LeaderboardResponse]

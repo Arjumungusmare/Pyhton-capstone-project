@@ -9,3 +9,11 @@ class WallKudosResponse(BaseModel):
     message: str
     tags: list[str]
     created_at: datetime
+    reaction_counts: dict[str, int]
+
+
+class WallListResponse(BaseModel):
+    kudos: list[WallKudosResponse]
+    total: int
+    page: int
+    page_size: int
