@@ -1,14 +1,12 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, declarative_base
 
+DATABASE_URL = "postgresql+psycopg2://postgres:postgres@127.0.0.1:5433/kudos_wall"
 
-DATABASE_URL = (
-    "postgresql://postgres:postgres123@localhost:5433/kudos_wall"
+engine = create_engine(
+    DATABASE_URL,
+    echo=False
 )
-
-
-engine = create_engine(DATABASE_URL)
-
 
 SessionLocal = sessionmaker(
     autocommit=False,
@@ -16,11 +14,4 @@ SessionLocal = sessionmaker(
     bind=engine
 )
 
-
-def get_db():
-    db = SessionLocal()
-
-    try:
-        yield db
-    finally:
-        db.close()
+Base = declarative_base()
