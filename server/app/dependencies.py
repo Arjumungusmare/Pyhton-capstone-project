@@ -1,8 +1,10 @@
+
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError
 from utils.security import verify_token
 from .database import get_db
+from .database import SessionLocal
 
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="/api/auth/login"
@@ -33,3 +35,10 @@ __all__ = [
     "get_db",
     "get_current_user"
 ]
+def get_db():
+    db = SessionLocal()
+
+    try:
+        yield db
+    finally:
+        db.close()
