@@ -1,8 +1,10 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.orm import sessionmaker
 
 
-DATABASE_URL = "postgresql+psycopg://postgres:postgres1@localhost:5432/kudos_wall"
+DATABASE_URL = (
+    "postgresql://postgres:postgres123@localhost:5433/kudos_wall"
+)
 
 
 engine = create_engine(DATABASE_URL)
@@ -13,9 +15,6 @@ SessionLocal = sessionmaker(
     autoflush=False,
     bind=engine
 )
-
-
-Base = declarative_base()
 
 
 def get_db():
