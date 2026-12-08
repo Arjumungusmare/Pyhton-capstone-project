@@ -36,9 +36,14 @@ def health_check():
         "status": "ok"
     }
 
+<<<<<<< HEAD
 
 @app.post("/cheack")
 def check_check(string):
     return {
         "status": "429"
     }
+=======
+from routes.moderation_routes import router as moderation_router
+app.include_router(moderation_router)
+>>>>>>> 43ab6758b19537d5ed61620d1871f7fc48544421
