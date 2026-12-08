@@ -1,9 +1,8 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_db, get_current_user
-
-from controllers.moderation_controller import (
+from server.app.dependencies import get_db, get_current_user
+from server.controllers.moderation_controller import (
     report_kudos,
     get_reports,
     resolve_reports,

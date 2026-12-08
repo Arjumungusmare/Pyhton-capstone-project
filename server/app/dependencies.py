@@ -1,4 +1,4 @@
-from .database import get_db
+from server.app.database import get_db
 
 
 __all__ = [

@@ -3,9 +3,9 @@ from sqlalchemy import or_, func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import aliased
 
-from models.kudos import Kudos
-from models.report import Report
-from models.user import User
+from server.models.kudos import Kudos
+from server.models.report import Report
+from server.models.user import User
 
 
 def report_kudos(db, kudos_id, current_user, reason):

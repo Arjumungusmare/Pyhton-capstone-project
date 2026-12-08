@@ -17,10 +17,8 @@ def get_wall_kudos(
     page_size: int = 20
 ):
 
-    # 1. Show only visible Kudos
     filters = [Kudos.status == "visible"]
 
-    # 2. Filter by campus
     if campus_id is not None:
         filters.append(
             or_(
@@ -29,7 +27,6 @@ def get_wall_kudos(
             )
         )
 
-    # 3. Filter by tag
     if tag is not None:
         filters.append(
             Kudos.tags.any(
@@ -40,22 +37,18 @@ def get_wall_kudos(
             )
         )
 
-    # 4. Filter by week
     if week is not None:
         filters.append(Kudos.week_key == week)
 
-    # 5. Filter by receiver
     if receiver_id is not None:
         filters.append(Kudos.receiver_id == receiver_id)
 
-    # 6. Count total matching Kudos
     total = (
         session.query(func.count(Kudos.id))
         .filter(*filters)
         .scalar()
     )
 
-    # 7. Fetch Kudos with related user and tag data
     kudos_list = (
         session.query(Kudos)
         .options(
@@ -70,7 +63,6 @@ def get_wall_kudos(
         .all()
     )
 
-    # 8. Prepare response data
     result = []
 
     for kudos in kudos_list:
